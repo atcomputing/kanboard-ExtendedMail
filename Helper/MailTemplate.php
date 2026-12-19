@@ -14,6 +14,11 @@ use Kanboard\Core\Base;
 class MailTemplate extends Base
 {
 
+    public function getTaskProject(array $task)
+    {
+        return $this->projectModel->getById($task['project_id']);
+    }
+
     # if you update you should also update variableExpansion
     /* public */
     const PATTERN = array ('%task_id', '%task_title', '%task_description',

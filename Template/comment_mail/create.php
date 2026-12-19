@@ -4,6 +4,10 @@
 <form method="post" action="<?= $this->url->href('SendController', 'save', array('plugin' => 'ExtendedMail','task_id' => $task['id'], 'project_id' => $task['project_id'])) ?>" autocomplete="off" class="js-mail-form">
 
     <?php
+        if (!isset($project)) {
+            $project = $this->MailTemplate->getTaskProject($task);
+        }
+
         $values['emails'] = isset ($values['emails'] ) ? $values['emails']: $this->MailTemplate->to($project,$task);
         $values['subject'] = isset ($values['subject'] ) ? $values['subject'] : $this->MailTemplate->subject($project,$task);
         $values['reply_to'] = isset ($values['reply_to'] ) ? $values['reply_to'] : $this->MailTemplate->reply_to($project,$task);
