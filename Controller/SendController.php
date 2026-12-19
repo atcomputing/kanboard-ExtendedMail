@@ -23,7 +23,7 @@ class SendController extends \Kanboard\Controller\CommentMailController
 
         if ($valid) {
 
-            $this->sendByEmail($values);
+            $this->sendByEmail($values, $task);
             unset($values['reply_to']);
             $values = $this->prepareComment($values);
 
@@ -39,9 +39,9 @@ class SendController extends \Kanboard\Controller\CommentMailController
         }
     }
 
-    protected function sendByEmail(array $values)
+    protected function sendByEmail(array $values, array $task = array())
     {
-        $html = $this->template->render('comment_mail/email', array('email' => $values));
+        $html = $this->template->render('comment_mail/email', array('email' => $values, 'task' => $task));
         $emails = explode_csv_field($values['emails']);
 
         foreach ($emails as $email) {
